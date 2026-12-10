@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Student Academic Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">SA</div>
+        <div><strong>Smart Student<br>Academic Assistant</strong></div>
+      </div>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav-menu" aria-label="Main navigation">
+        <button class="nav-link active" data-page="dashboard"><span class="nav-icon">⌂</span> Dashboard</button>
+        <button class="nav-link" data-page="student"><span class="nav-icon">♙</span> Student profile</button>
+        <button class="nav-link" data-page="subjects"><span class="nav-icon">▤</span> Subjects & marks</button>
+        <button class="nav-link" data-page="assignments"><span class="nav-icon">☷</span> Assignments <span class="nav-count" id="assignmentNavCount">3</span></button>
+        <button class="nav-link" data-page="history"><span class="nav-icon">↶</span> Study history</button>
+        <button class="nav-link" data-page="topics"><span class="nav-icon">⌘</span> Topic explorer</button>
+        <button class="nav-link" data-page="recommendations"><span class="nav-icon">✧</span> Recommendations</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-note">
+          <div class="note-icon">✦</div>
+          <strong>Small steps add up.</strong>
+          <p>Keep your academic work organised and make steady progress.</p>
+        </div>
+        <div class="profile-mini">
+          <div class="avatar">DS</div>
+          <div><strong>Demo Student</strong><small>BCA · Semester 3</small></div>
+          <button class="more" id="profileMenuBtn" type="button" title="More options">•••</button>
+ <div class="profile-dropdown" id="profileDropdown">
+  <button type="button" id="viewProfileBtn">View Student Profile</button>
+  <button type="button" id="aboutProjectBtn">About This Project</button>
+</div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu icon-button" id="mobileMenu" aria-label="Open menu">☰</button>
+          <div><div class="eyebrow" id="pageEyebrow">YOUR ACADEMIC SPACE</div><h1 id="pageTitle">Dashboard</h1></div>
+        </div>
+        <div class="top-actions">
+          <button class="theme-toggle" id="themeToggle" title="Switch blue / pink theme"><span id="themeIcon">◐</span><span id="themeLabel">Pink theme</span></button>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="page active" id="page-dashboard">
+          <div class="welcome-row">
+            <div><p class="muted greeting" id="greeting">YOUR PROGRESS, AT A GLANCE</p><h2>Welcome back, <span>Student!</span> <span class="wave">✦</span></h2><p class="muted">Here’s a quick look at your academic activity.</p></div>
+            <div class="date-chip"><span>◷</span><span id="todayDate">Today</span></div>
+          </div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-top"><span>Overall average</span><span class="stat-icon purple">％</span></div><div class="stat-value" id="averageStat">95.7<small>%</small></div><div class="stat-foot positive">Based on entered subject marks</div></article>
+            <article class="stat-card"><div class="stat-top"><span>Subjects tracked</span><span class="stat-icon blue">▤</span></div><div class="stat-value" id="subjectCountStat">3</div><div class="stat-foot">Subjects in your record</div></article>
+            <article class="stat-card"><div class="stat-top"><span>Pending assignments</span><span class="stat-icon orange">☷</span></div><div class="stat-value" id="pendingStat">3</div><div class="stat-foot">Review your next tasks</div></article>
+            <article class="stat-card"><div class="stat-top"><span>Topics completed</span><span class="stat-icon green">✓</span></div><div class="stat-value" id="topicsStat">0<small>/ 36</small></div><div class="stat-foot">Progress from topic tracker</div></article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="panel performance-panel">
+              <div class="panel-heading"><div><h3>Subject performance</h3><p class="muted">Your marks across recorded subjects</p></div><button class="text-button" data-go="subjects">View subjects <span>→</span></button></div>
+              <div class="chart-area" id="performanceChart">
+                <div class="chart-y"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div>
+                <div class="chart-bars" id="chartBars"></div>
+              </div>
+              <div class="chart-legend"><span><i class="legend-dot"></i> Marks obtained</span><span class="muted">Out of 100</span></div>
+            </article>
+            <article class="panel priority-panel">
+              <div class="panel-heading"><div><h3>Priority focus</h3><p class="muted">Assignments waiting for attention</p></div><span class="soft-tag">TASKS</span></div>
+              <div id="priorityList" class="priority-list"></div>
+              <button class="wide-outline" data-go="assignments">Open assignment manager <span>→</span></button>
+            </article>
+          </div>
+
+          <div class="bottom-grid">
+            <article class="panel">
+              <div class="panel-heading"><div><h3>Recent study history</h3><p class="muted">Your latest study topics</p></div><button class="text-button" data-go="history">View all →</button></div>
+              <div id="recentHistory" class="history-list"></div>
+            </article>
+            <article class="panel recommendation-preview">
+              <div class="panel-heading"><div><h3>Study suggestion</h3><p class="muted">Based on your current records</p></div><span class="sparkle">✧</span></div>
+              <div class="suggestion-box"><div class="suggestion-symbol">✦</div><div><strong id="dashboardSuggestionTitle">Keep your subjects up to date</strong><p id="dashboardSuggestionText">Add your marks and study topics to receive more useful recommendations.</p></div></div>
+              <button class="wide-outline" data-go="recommendations">See recommendations <span>→</span></button>
+            </article>
+          </div>
+        </section>
+
+        <section class="page" id="page-student">
+          <div class="section-intro"><div><p class="muted">YOUR ACADEMIC DETAILS</p><h2>Student profile</h2><p class="muted">Select any student to view their academic records.</p></div></div>
+          <div class="panel profile-panel">
+            <div class="profile-banner"><div class="large-avatar">DS</div><div><h3 id="profileNameHeading">Demo Student</h3><p id="profileCourseHeading">BCA · Semester 3</p></div><span class="profile-status">Student record</span></div>
+            <div class="student-picker-row"><label class="student-picker-label">Select student
+              <select id="studentSelect" aria-label="Select a student">
+                <option value="">Loading student records...</option>
+              </select>
+            </label><button class="secondary-button" id="refreshStudentsBtn" type="button">↻ Refresh list</button></div>
+            <div id="studentForm" class="form-grid">
+              <label>Student ID<input id="studentId" type="text" readonly /></label>
+              <label>Full name<input id="studentName" type="text" readonly /></label>
+              <label>Course<input id="studentCourse" type="text" readonly /></label>
+              <label>Semester<input id="studentSemester" type="text" readonly /></label>
+              <label>Section<input id="studentSection" type="text" readonly /></label>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" id="page-subjects">
+          <div class="section-intro section-intro-row"><div><p class="muted">ACADEMIC PERFORMANCE</p><h2>Subjects & marks</h2><p class="muted">Manage subject records, search and sort marks, and identify subjects needing attention.</p></div><button class="primary-button" id="addSubjectBtn">＋ Add subject</button></div>
+          <div class="stats-grid compact-stats">
+            <article class="stat-card"><div class="stat-top"><span>Average marks</span><span class="stat-icon purple">％</span></div><div class="stat-value" id="subjectAverage">95.7%</div></article>
+            <article class="stat-card"><div class="stat-top"><span>Strongest subject</span><span class="stat-icon green">↗</span></div><div class="stat-value stat-text" id="strongestSubject">C++</div></article>
+            <article class="stat-card"><div class="stat-top"><span>Weakest subject</span><span class="stat-icon orange">◎</span></div><div class="stat-value stat-text" id="weakestSubject">Mathematics</div></article>
+          </div>
+          <div class="panel">
+            <div class="table-toolbar"><div class="search-box"><span>⌕</span><input id="subjectSearch" placeholder="Search by subject name..." /></div><div class="toolbar-actions"><select id="subjectSort" aria-label="Sort subjects"><option value="none">Default order</option><option value="desc">Marks: high to low</option><option value="asc">Marks: low to high</option><option value="name">Name: A to Z</option></select><button class="secondary-button" id="weakSubjectsBtn">Show weak subjects</button></div></div>
+            <div class="table-wrap"><table><thead><tr><th>SUBJECT ID</th><th>SUBJECT</th><th>MARKS</th><th>PERFORMANCE</th><th></th></tr></thead><tbody id="subjectTable"></tbody></table></div>
+            <div class="table-foot"><span id="subjectTableCount">3 subjects</span><span>Marks are out of 100</span></div>
+          </div>
+        </section>
+
+        <section class="page" id="page-assignments">
+          <div class="section-intro section-intro-row"><div><p class="muted">TASK ORGANISATION</p><h2>Assignment manager</h2><p class="muted">Add assignments and manage your pending tasks.</p></div><button class="primary-button" id="addAssignmentBtn">＋ Add assignment</button></div>
+          <div class="assignment-summary">
+            <div class="mini-stat"><span class="mini-stat-icon orange">◷</span><div><strong id="assignmentPendingCount">3</strong><small>Pending</small></div></div>
+            <div class="mini-stat"><span class="mini-stat-icon green">✓</span><div><strong id="assignmentDoneCount">0</strong><small>Completed</small></div></div>
+            <div class="mini-stat"><span class="mini-stat-icon purple">⇧</span><div><strong id="assignmentUrgentCount">1</strong><small>High priority</small></div></div>
+          </div>
+          <div class="panel">
+            <div class="panel-heading"><div><h3>Assignment list</h3><p class="muted">Continue with your next assignment.</p></div><span class="soft-tag">PRIORITY QUEUE</span></div>
+            <div class="table-wrap"><table><thead><tr><th>TASK</th><th>SUBJECT</th><th>DAYS LEFT</th><th>DIFFICULTY</th><th>PRIORITY</th><th>STATUS</th><th></th></tr></thead><tbody id="assignmentTable"></tbody></table></div>
+            <div class="assignment-process"><div><strong>Process next assignment</strong><p class="muted">Continue with your next assignment.</p></div><button class="primary-button" id="processAssignmentBtn">Process next →</button></div>
+            <p class="queue-message" id="queueMessage" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <section class="page" id="page-history">
+          <div class="section-intro section-intro-row"><div><p class="muted">LEARNING ACTIVITY</p><h2>Study history</h2><p class="muted">Review your recently studied topics.</p></div><button class="primary-button" id="addHistoryBtn">＋ Add study topic</button></div>
+          <div class="history-layout">
+            <article class="panel stack-panel"><div class="panel-heading"><div><h3>Recent topics stack</h3></div><span class="soft-tag">STACK</span></div><div class="stack-visual" id="stackVisual"></div><div class="stack-actions"><button class="secondary-button" id="popHistoryBtn">Remove latest (POP)</button><span class="muted" id="stackCount">0 topics</span></div></article>
+            <article class="panel"><div class="panel-heading"><div><h3>Study activity</h3><p class="muted">Recorded topics in order</p></div></div><div id="historyTimeline" class="timeline"></div></article>
+          </div>
+        </section>
+
+        <section class="page" id="page-topics">
+          <div class="section-intro"><div><p class="muted">TOPIC DEPENDENCIES & TRAVERSAL</p><h2>Topic explorer</h2><p class="muted">Explore topic dependencies and run BFS or DFS traversal.</p></div></div>
+          <div class="topic-layout">
+            <article class="panel topic-graph-panel"><div class="panel-heading"><div><h3>Topic dependency graph</h3><p class="muted">Explore how topics build on earlier concepts.</p></div><span class="soft-tag">GRAPH</span></div><div class="graph-live-wrap"><div class="graph-legend"><span><i class="legend-dot legend-start"></i>Starting topic</span><span><i class="legend-dot legend-visited"></i>Visited by BFS/DFS</span><span><i class="legend-line"></i>Prerequisite flow</span></div><div id="topicGraph" class="topic-graph-canvas" role="img" aria-label="Live topic dependency graph"><p class="muted">Loading topic dependencies from the academic graph...</p></div><p id="graphCaption" class="muted graph-caption">Connections are loaded from the topic dependencies defined in the project.</p></div></article>
+            <article class="panel traversal-panel"><div class="panel-heading"><div><h3>Graph traversal</h3><p class="muted">Run a traversal on the topic graph</p></div></div><label class="traversal-start-label">Starting topic ID
+                <input id="traversalStart" type="number" min="1" max="36" value="1" />
+              </label>
+              <div class="traversal-buttons"><button class="primary-button" id="runBfsBtn">Run BFS</button><button class="secondary-button" id="runDfsBtn">Run DFS</button><button class="secondary-button" id="checkPrereqBtn">Check prerequisites</button><button class="secondary-button" id="suggestNextBtn">Suggest next topics</button></div><div class="traversal-result"><span class="result-label">TRAVERSAL OUTPUT</span><div id="traversalOutput">Choose BFS or DFS to see the traversal order.</div></div><div class="divider"></div><h4>Topic progress</h4><div class="progress-row"><span>Completed topics</span><strong id="topicProgressText">0 / 36</strong></div><div class="progress-track"><div id="topicProgressBar"></div></div><button class="wide-outline" id="markTopicBtn">Mark a topic completed</button></article>
+          </div>
+          <div class="panel topic-list-panel"><div class="panel-heading"><div><h3>Topics by subject</h3><p class="muted">Explore the topics included in your academic plan.</p></div><select id="topicSubjectFilter"><option value="all">All subjects</option><option>Data Structure</option><option>Digital Logic Design</option><option>Foundations of Artificial Intelligence</option><option>Introduction to DBMS</option></select></div><div id="topicCards" class="topic-cards"></div></div>
+        </section>
+
+        <section class="page" id="page-recommendations">
+          <div class="section-intro"><div><p class="muted">PERSONALISED STUDY GUIDANCE</p><h2>Recommendations</h2><p class="muted">Rule-based suggestions generated from subject performance, assignment priority and topic progress.</p></div></div>
+          <div class="recommendation-hero"><div class="hero-sparkle">✧</div><div><span class="hero-label">YOUR NEXT BEST STEP</span><h2 id="mainRecommendationTitle">Keep your academic records updated</h2><p id="mainRecommendationText">As you add marks, assignments and topic progress, the assistant can provide more relevant guidance.</p></div></div>
+          <div class="recommendation-grid" id="recommendationCards"></div>
+        </section>
+      </div>
+      <footer class="footer"><span>Smart Student Academic Assistant</span><span>DSA-powered academic organiser</span></footer>
+    </main>
+  </div>
+
+  <dialog id="subjectDialog" class="modal">
+    <form method="dialog" id="subjectModalForm">
+      <div class="modal-heading"><div><span class="muted">SUBJECT RECORD</span><h3 id="subjectModalTitle">Add subject</h3></div><button class="close-button" value="cancel" aria-label="Close">×</button></div>
+      <label>Subject name<input id="newSubjectName" type="text" required /></label>
+      <label>Marks (0–100)<input id="newSubjectMarks" type="number" min="0" max="100" step="0.01" required /></label>
+      <div class="modal-actions"><button class="secondary-button" value="cancel">Cancel</button><button class="primary-button" id="saveSubjectBtn" value="default">Save subject</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="assignmentDialog" class="modal">
+    <form method="dialog" id="assignmentModalForm">
+      <div class="modal-heading"><div><span class="muted">TASK DETAILS</span><h3>Add assignment</h3></div><button class="close-button" value="cancel" aria-label="Close">×</button></div>
+      <label>Subject<input id="newAssignmentSubject" type="text" required /></label>
+      <label>Title<input id="newAssignmentTitle" type="text" required /></label>
+      <div class="form-grid modal-grid"><label>Days until deadline<input id="newAssignmentDeadline" type="number" min="0" required /></label><label>Difficulty (1–5)<input id="newAssignmentDifficulty" type="number" min="1" max="5" value="3" required /></label></div>
+      <div class="modal-actions"><button class="secondary-button" value="cancel">Cancel</button><button class="primary-button" id="saveAssignmentBtn" value="default">Add assignment</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="historyDialog" class="modal">
+    <form method="dialog" id="historyModalForm">
+      <div class="modal-heading"><div><span class="muted">STUDY SESSION</span><h3>Add study topic</h3></div><button class="close-button" value="cancel" aria-label="Close">×</button></div>
+      <label>Topic name<input id="newHistoryTopic" type="text" placeholder="e.g. Binary search tree" required /></label>
+      <div class="modal-actions"><button class="secondary-button" value="cancel">Cancel</button><button class="primary-button" id="saveHistoryBtn" value="default">Push to stack</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="topicDialog" class="modal">
+    <form method="dialog" id="topicModalForm">
+      <div class="modal-heading"><div><span class="muted">TOPIC PROGRESS</span><h3>Mark topic completed</h3></div><button class="close-button" value="cancel" aria-label="Close">×</button></div>
+      <label>Select topic
+        <select id="completedTopicName" required>
+          <option value="">Choose a topic</option>
+        </select>
+      </label>
+      <div class="modal-actions"><button class="secondary-button" value="cancel">Cancel</button><button class="primary-button" id="saveCompletedTopicBtn" value="default">Mark completed</button></div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
